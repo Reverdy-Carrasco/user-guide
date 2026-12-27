@@ -1,0 +1,107 @@
+{
+ "schema": 2,
+ "id": "op1f-1.7.3-user-guide",
+ "device": "OP-1 Field",
+ "firmware_version": "1.7.3+0",
+ "cpu": "bf703",
+ "about": [
+  "The six places where the pack `user guide` changes OS 1.7.3+0 of the OP-1 Field, all of them in its guide screen. No byte of the firmware is in this file."
+ ],
+ "stock_sha256": "d134eb1ac7ad88e8370d988329cd5d7419f016005b1d269034f9cf7166fad0ec",
+ "stock_bytes": 2079016,
+ "module_base": "0x8d2e4234",
+ "reserved_bytes": 2097152,
+ "patches": [
+  {
+   "address": "0x8fc2bd48",
+   "length": 8,
+   "sum": "0x7b45f169",
+   "group": "user guide",
+   "name": "The entry of the guide screen's small file read, which reads the guide's index a byte at a time and its pictures whole."
+  },
+  {
+   "address": "0x8fc2c56a",
+   "length": 8,
+   "sum": "0x09f64a6b",
+   "group": "user guide",
+   "name": "The load of the address of the job that fills one picture of the guide, handed to the background worker."
+  },
+  {
+   "address": "0x8fc2c548",
+   "length": 8,
+   "sum": "0xa2e62307",
+   "group": "user guide",
+   "name": "The allocation of the memory for one picture of the guide, and the test of its answer."
+  },
+  {
+   "address": "0x8fc2c4bc",
+   "length": 8,
+   "sum": "0x8195837f",
+   "group": "user guide",
+   "name": "The release of the memory of one picture of a chapter left behind."
+  },
+  {
+   "address": "0x8fc2c37a",
+   "length": 8,
+   "sum": "0x8ea89433",
+   "group": "user guide",
+   "name": "The test whether a picture lies in the left column, by its right edge."
+  },
+  {
+   "address": "0x8c0b961c",
+   "length": 8,
+   "sum": "0xd213309b",
+   "group": "user guide",
+   "name": "The call that puts the guide back to its first chapter when T4 leaves it at its end."
+  }
+ ],
+ "image": [],
+ "tables": [
+  {
+   "file": "examples/user-guide/user_guide_table.s",
+   "part": "user guide",
+   "symbol": "op1f_boot_table",
+   "entries": [
+    {
+     "address": "0x8fc2bd48",
+     "form": "jump",
+     "target": "op1f_ug_read",
+     "room": "op1f_ug_read_room",
+     "copies": 12,
+     "sum": "0x475abd88",
+     "does": "Reads as the firmware does and, at the end of the index, goes on with the lines of our chapters."
+    },
+    {
+     "address": "0x8fc2c56a",
+     "form": "load",
+     "target": "op1f_ug_tile",
+     "does": "The address becomes ours: a picture of our chapters is painted, one of the unit's own goes to the firmware's job."
+    },
+    {
+     "address": "0x8fc2c548",
+     "form": "call",
+     "target": "op1f_ug_alloc_stub",
+     "does": "Our chapters' pictures get their place in the pack's own memory, the unit's own the firmware's allocation as before."
+    },
+    {
+     "address": "0x8fc2c4bc",
+     "form": "call",
+     "target": "op1f_ug_free_stub",
+     "does": "The memory of the unit's own pictures is released as before; ours stays the pack's."
+    },
+    {
+     "address": "0x8fc2c37a",
+     "form": "jump",
+     "target": "op1f_ug_left",
+     "does": "The same test within the chapter, so that the left column stands still and fades in every chapter."
+    },
+    {
+     "address": "0x8c0b961c",
+     "form": "call",
+     "target": "op1f_ug_leave",
+     "does": "The same, with the first chapter's pictures loaded again: the firmware leaves them out, and stops when the guide is next drawn."
+    }
+   ]
+  }
+ ]
+}

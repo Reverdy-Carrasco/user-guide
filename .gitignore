@@ -1,0 +1,14 @@
+# Firmware binaries (never commit)
+*.ldr
+*.bin
+*.tfw
+
+# Reverse workspace artifacts
+strings.txt
+objdump
+__pycache__/
+*.pyc
+
+# Build intermediates
+build/
+*.o

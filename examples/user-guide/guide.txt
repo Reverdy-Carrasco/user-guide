@@ -1,0 +1,846 @@
+# CONTENTS | op1
+## how to read this guide | T1 T4
+the first chapter is the introduction your OP–1 field came with. every chapter after it covers one part of the instrument.
+
+hold [shift] to see the four functions of the keys under the screen.
+
+[T1] previous chapter.
+[T2] page down.
+[T3] page up.
+[T4] next chapter.
+
+turn the orange knob to scroll.
+## chapters | help
+1. contents
+2. hardware
+3. power and care
+4. keys and knobs
+5. sounds
+6. synth mode
+7. synth engines 1
+8. synth engines 2
+9. synth sampler
+10. envelope
+11. effects
+12. lfo
+13. drum mode
+14. tape
+15. tape editing
+16. tape tricks
+17. mixer
+18. sequencers
+19. tempo and sync
+20. input
+21. output
+22. com and midi
+23. settings
+24. computer
+25. service
+26. midi reference
+# HARDWARE | op1
+## on the front | op1
+the speaker, the volume knob and the screen sit at the top, next to four knobs in blue, ochre, gray and orange.
+
+the colors on the screen always match the knobs: something drawn in ochre is moved by the ochre knob.
+## on the side | in
+two 3.5 mm sockets: one stereo output for headphones or line, which also takes a headset mic, and one stereo line input.
+
+one usb-c socket for charging, audio, midi and files.
+
+the charging light and the power switch.
+## inside | op1
+a microphone, a loudspeaker, an fm radio that receives and transmits, bluetooth low energy midi, a motion sensor and a battery made for about 24 hours of use.
+# POWER AND CARE | help
+## on and off | op1
+slide the switch up to start and down to stop. your work is saved as you go, and comes back as you left it.
+
+if you want protection against switching off by accident, set power off to delayed in the system settings.
+## charging | com
+charge over usb-c with 5 v usb power only.
+
+hold [help] to see the battery level on the key lights.
+
+when the instrument is stored away, charge it at least every 6 months. a battery left empty for too long may never charge again.
+## care | op1
+use it between 10 and 35 °c.
+
+wipe the shell with a slightly damp cloth and let it dry before use.
+
+never charge or use a battery that looks damaged. have it replaced by qualified people, with a battery from teenage engineering.
+
+do not crush, cut, burn or overheat it, and keep small parts away from children.
+## connecting | in
+turn everything off before plugging units together. if you must do it while they run, plug into the OP–1 field first.
+
+never connect its sockets to a microphone input with phantom power on. this can damage the unit.
+
+loud listening over long periods harms your hearing.
+# KEYS AND KNOBS | shift
+## shift | shift
+[shift] opens the second function of a key or knob. hold it first, then press the other key.
+
+while you hold it, many screens show what the keys and knobs will do.
+## help | help
+hold [help] to see hints on top of the current screen.
+
+[shift] + [help] opens this guide.
+## the four knobs | knobs
+turn a knob to change the value in its color.
+
+hold [shift] and turn for a finer step, or for a second value when the page has one.
+
+press a knob to confirm, to reset a value, or to open a closer view.
+## T1 to T4 | T1 T4
+the four keys under the screen change with the mode.
+
+synth and drum: engine, envelope, effect, lfo.
+
+tape: tracks 1 to 4.
+
+mixer: levels, eq, master effect, master out.
+## octave | < >
+in synth and drum mode the arrow keys move the keyboard down or up by one octave.
+# SOUNDS | 1-8
+## eight slots | 1-8
+synth and drum mode have eight sounds each, on the keys [1-8].
+
+a sound holds four parts: engine, envelope, effect and lfo. loading a sound replaces all four.
+## browse sounds | shift 1-8
+[shift] + any of [1-8] opens the list for that slot.
+
+blue picks the engine or folder.
+ochre picks the sound.
+
+press the number key again to load.
+## change one part | shift T1
+to keep the rest of the sound, change only one part:
+
+[shift] + [T1] engine.
+[shift] + [T3] effect.
+[shift] + [T4] lfo.
+## save | 1-8
+hold a number key for about two seconds. the sound is saved as a snapshot, named after the date and time of the unit.
+
+set the clock in the settings to get useful names.
+## tidy up | shift 1-8
+in the list, [shift] + [T1] makes a new folder. a folder must be empty before you can delete it.
+
+the keys under the screen show how to rename and delete.
+
+[lift] copies the marked sound and [drop] pastes it.
+## undo and surprise | drop
+[shift] + [synth] or [shift] + [drum] brings the saved sound back and drops your changes.
+
+[shift] + [drop] makes a random variation.
+# SYNTH MODE | synth
+## the four pages | synth
+press [synth].
+
+[T1] engine, the source of the sound.
+[T2] envelope, how it starts and ends.
+[T3] effect.
+[T4] lfo, what makes it move.
+## choose an engine | shift T1
+[shift] + [T1] opens the list.
+
+turn blue to move, then press blue or [T1] to choose.
+
+the next two chapters explain the knobs of every engine.
+## on or off | T3 T4
+on the effect page, press [T3] once more to switch the effect on or off.
+
+[T4] does the same on the lfo page.
+# SYNTH ENGINES 1 | T1
+## amp | knobs
+plays the selected input through an amplifier, for a guitar or a voice.
+
+blue: volume
+ochre: compressor
+gray: tone
+orange: drive
+
+[T2] opens a tuner.
+## cluster | knobs
+many waves stacked into one wide sound.
+
+blue: number of waves
+ochre: wave envelope
+gray: spread
+orange: unitor
+## digital | knobs
+raw digital tones with ring modulation.
+
+blue: wave shaper
+ochre: octave
+gray: detune and ring modulation
+orange: digitalness
+## dimension | knobs
+a classic subtractive voice with a wide stereo image.
+
+blue: waveform
+ochre: stereo movement
+gray: filter frequency
+orange: resonance
+## dna | knobs
+a noisy engine shaped by the identity number of your own processor.
+
+blue: filter
+ochre: wave number
+gray: wave modifier
+orange: noise
+## dr wave | knobs
+hard sync and formant sounds.
+
+blue: wave type and length
+ochre: filter
+gray: phase
+orange: chorus
+## dsynth | knobs
+two oscillators and seven ways to combine them.
+
+blue: crossfade
+ochre: wave of oscillator 1
+gray: envelope 1
+orange: mode
+
+with [shift]:
+blue: frequency of oscillator 2
+ochre: wave of oscillator 2
+gray: envelope 2
+orange: filter
+# SYNTH ENGINES 2 | T1
+## fm | knobs
+four operators that modulate each other.
+
+blue: fm amount
+ochre: frequency
+gray: topology, the way the operators are wired
+orange: detune
+## phase | knobs
+phase distortion.
+
+blue: phase shift
+ochre: distortion
+gray: filter
+orange: tilt
+## pulse | knobs
+pairs of pulses with a gap in between.
+
+blue: filter
+ochre: amplitude
+gray: time to the second pulse
+orange: modulation
+## string | knobs
+a string model.
+
+blue: tension
+ochre: impulse
+gray: detune
+orange: impulse type
+## vocoder | knobs
+your voice shapes a synth. it listens to the selected input.
+
+blue: waveform
+ochre: formant
+gray: bands
+orange: mix
+## voltage | knobs
+several oscillators fighting over the same power supply.
+
+blue: ampere, the modulation
+ochre: ground noise
+gray: phase filter
+orange: volt, the detune
+# SYNTH SAMPLER | in
+## record a sample | in
+choose the sampler engine, then a source with [shift] + [input].
+
+press [input] to arm, then hold a key on the keyboard and make the sound.
+
+on the input screen, gray sets the level that starts the recording and orange the gain.
+## play and trim | knobs
+the sample plays across the keyboard. it runs from the start, repeats the loop while you hold the key, and goes on to the end when you let go.
+
+blue: start
+ochre: loop in
+gray: loop out
+orange: end
+
+press a knob for a close view of that point. press again to leave.
+## more settings | shift
+with [shift]:
+
+blue: direction
+ochre: fine tune
+gray: loop fade
+orange: gain
+## from the tape | lift drop
+[lift] a piece of tape, go back to the sampler and press [drop]. the piece is now your sample.
+# ENVELOPE | T2
+## synth envelope | T2
+blue: attack
+ochre: decay
+gray: sustain
+orange: release
+## play mode | shift
+hold [shift] on the envelope page:
+
+blue: play mode, such as poly
+ochre: portamento
+gray: bend range in semitones
+orange: volume of the sound
+## drum envelope | drum
+for drums the page works on the hit itself.
+
+blue: attack of the transient
+ochre: gain
+gray: release, the tail
+orange: timing of the whole
+# EFFECTS | T3
+## choose an effect | shift T3
+[T3] shows the effect of the sound. press it again to switch it on or off.
+
+[shift] + [T3] opens the list. turn blue, then press [T3].
+
+the mixer has a master effect with the same list.
+## cwo | knobs
+a delay with a frequency shifter in its feedback.
+
+blue: frequency
+ochre: feedback
+gray: speed
+orange: depth
+## delay | knobs
+blue: range, the time
+ochre: speed
+gray: feedback
+orange: input
+## grid | knobs
+a plate-like space made of feedback lines.
+
+blue: x size
+ochre: y size
+gray: feedback, on the z axis
+orange: mix
+## mother | knobs
+a large reverb.
+
+blue: distance
+ochre: gate
+gray: color
+orange: mix
+## nitro | knobs
+a filter that can follow the sound.
+
+blue: low frequency
+ochre: frequency follow
+gray: q, the resonance
+orange: high frequency
+## phone | knobs
+a broken phone line.
+
+blue: tone
+ochre: gsm
+gray: baud
+orange: telemetry
+## punch | knobs
+a punchy compressor with a low filter.
+
+blue: frequency
+ochre: punch
+gray: rounds
+orange: power
+## spring | knobs
+a spring reverb.
+
+blue: tone
+ochre: turns
+gray: damping
+orange: mix
+## terminal | knobs
+bit crushing from old computers.
+
+blue: rate in khz
+ochre: bits
+gray: model
+orange: mix
+# LFO | T4
+## choose an lfo | shift T4
+[T4] shows the lfo. press it again to switch it on or off.
+
+[shift] + [T4] opens the list. turn blue, then press [T4].
+
+most of them end the same way: gray picks one of the four parts of the sound, orange the parameter to move.
+## element | knobs
+lets the outside world move the sound.
+
+blue: source, such as an input, the motion sensor, the envelope or the sum
+ochre: amount
+gray: destination
+orange: parameter
+## midi | knobs
+links incoming midi cc 1, 2, 3 and 4 to four places in the sound. each knob belongs to one of them, in the order of the colors.
+
+turn: parameter
+[shift] + turn: destination
+## random | knobs
+blue: speed
+ochre: amount
+gray: destination
+orange: envelope
+
+press orange for the parameter.
+## tremolo | knobs
+moves pitch and volume together.
+
+blue: speed
+ochre: amount on pitch
+gray: amount on volume
+orange: envelope
+
+[shift] + orange picks the shape.
+## value | knobs
+one wave on one parameter.
+
+blue: speed
+ochre: amount
+gray: destination
+orange: parameter
+
+press blue to change the shape.
+## velocity | knobs
+how hard you play decides.
+
+blue: amount on volume
+ochre: amount on the parameter
+gray: destination
+orange: parameter
+# DRUM MODE | drum
+## play drums | drum
+press [drum]. every key of the keyboard can have its own sound.
+
+choose a kit with [1-8], or open the list with [shift] + [1-8].
+
+envelope, effect and lfo work as in synth mode, on [T2], [T3] and [T4].
+## drum sampler | knobs
+one long sample, cut into keys. press a key, then set its part.
+
+blue: pitch
+ochre: in point
+gray: out point
+orange: play mode
+
+press the key again to hear it.
+## per key settings | shift
+with [shift]:
+
+blue: direction
+ochre: pan
+gray: fades, attack and release
+orange: gain
+
+a sample can be stereo, or two mono layers on top of each other.
+## sample a kit | in
+pick a source with [shift] + [input], press [input], then hold a key and record.
+
+or [lift] a loop from the tape and [drop] it here.
+## dbox | drum
+a drum synth with two oscillators. each key is its own small synth.
+
+blue: pitch
+ochre: waveform
+gray: envelope
+orange: cross modulation
+
+with [shift] the knobs reach the second oscillator and the filter.
+# TAPE | tape
+## four tracks | tape
+press [tape]. [T1-T4] pick the track to record on.
+
+each tape has four stereo tracks and about 6 minutes at normal speed. there is room for 8 tapes.
+
+play, stop and record work in every mode.
+## record | rec play
+hold [record] and press [play], or hold [record] and play a key: the tape starts with your first note.
+
+[stop] ends the take.
+
+you can record again over the same place. new sound is added to the old one.
+## get ready first | shift rec
+[shift] + [record] arms the recording. press [play] to start it, with a count in if it is on in the settings.
+## recording level | knobs
+orange: level of the recording
+[shift] + orange: pan
+
+watch the meter. what is on the tape cannot be turned down later without losing quality.
+## move around | < >
+hold the arrow keys to wind.
+
+[shift] + an arrow jumps to the previous or next beat mark.
+
+blue: move the tape by hand
+
+[stop], when the tape is already stopped, goes back to the loop start.
+## speed | knobs
+gray: tape speed
+[shift] + gray: speed in percent
+
+record slow and play fast, or the other way round. pitch follows speed, like on a real tape.
+
+[shift] + [play] plays in reverse.
+## tape list | shift tape
+[shift] + [tape] opens your tapes.
+
+blue: type of tape
+ochre: tape
+
+[T1] name.
+[T2] load.
+[T3] new.
+[T4] delete.
+
+a deleted tape is gone.
+## types of tape | tape
+studio 4-track: 15 ips, clean.
+
+vintage 4-track: 7.5 ips, warmer.
+
+porta 4-track: 3.75 ips, like a cassette.
+
+disc mini: compressed digital sound, like a small magneto-optical disc.
+# TAPE EDITING | lift
+## lift and drop | lift drop
+[lift] takes the part under the tape head off the selected track. [drop] puts it back, as many times as you like and on any track.
+
+[shift] + [lift] lifts all four tracks.
+[shift] + [drop] drops the tracks merged into one.
+## split and join | split
+[split] cuts the part under the tape head in two.
+
+[shift] + [split] joins it again.
+## slide | shift
+[shift] + blue moves the part under the head along the tape.
+## undo | tape
+hold [tape] and press the left arrow to undo, the right arrow to redo.
+## grid | shift stop
+[shift] + [stop] changes how fine the grid is. the head and your edits stop on its lines.
+# TAPE TRICKS | 1-8
+## loop | 1-3
+in tape mode the number keys become tricks.
+
+[1] sets the loop start.
+[2] sets the loop end.
+[3] switches the loop on or off.
+
+ochre: loop end
+[shift] + ochre: loop start
+
+[shift] + [3] fits the loop to the part under the head.
+## break | 4
+hold [4] and the tape slows down to a stop, like a hand on the reel.
+## reverse | 5
+hold [5] to play backward.
+## chop | 6
+hold [6] to repeat a short slice in time with the tempo.
+## memories | 7 8
+[7] and [8] each remember a place on the tape, so you can jump back to it.
+# MIXER | mixer
+## levels | T1
+press [mixer]. each knob is the level of one track, in the order of the colors.
+
+[shift] + a knob moves the pan.
+
+[shift] + [T1-T4] mutes a track.
+## equalizer | T2
+three bands for the whole tape.
+
+blue: low, 100 hz
+ochre: mid, 1 khz
+gray: high, 10 khz
+orange: from clean to max eq
+## master effect | T3
+one effect for the whole mix. choose it with [shift] + [T3], and press [T3] again to switch it on or off.
+
+you hear it in the mix and it is part of a mixdown, but it is never printed on the tape.
+## master out | T4
+blue: left
+ochre: right
+gray: drive
+orange: release
+
+[shift] moves left and right together.
+
+drive brings quiet and loud closer to each other. a long release makes the sound pump.
+## sound path | shift mixer
+[shift] + [mixer] draws the way of the sound, from the keyboard to the output.
+
+if you hear nothing, look here first: a level that sits at zero is marked with a warning.
+# SEQUENCERS | seq
+## how to start | seq
+press [sequencer] to switch the sequencer on or off.
+
+[shift] + [sequencer] opens the list. turn blue, then press blue or the sequencer key.
+
+on most of them orange sets hold, which keeps the pattern running when you let go of the keys.
+## arpeggio | knobs
+plays the notes you hold one after the other.
+
+blue: note value
+ochre: how it is triggered
+gray: rhythm pattern
+orange: hold
+
+with [shift]:
+blue: note length
+ochre: order of the notes
+gray: play or pause
+orange: swing
+## endless | knobs
+a long row of notes. type them in one at a time, then hold a key to play the row back.
+
+blue: note value
+ochre: swing
+gray: rhythm pattern
+orange: hold
+
+with [shift]:
+blue: step by hand
+gray: rotate the pattern
+orange: direction
+## finger | knobs
+two drummers, a and b, each play the patterns you give them.
+
+blue: move the cursor
+ochre: swing
+gray: length
+orange: hold
+
+with [shift]:
+blue: erase
+orange: join both or play fill-ins
+## hold | knobs
+holds a chord on one part of the keyboard while you play on the other.
+
+blue: where the keyboard is split
+ochre: mono or poly
+gray: which side is held
+orange: hold on or off
+## pattern | knobs
+a grid of notes and steps.
+
+blue: move the cursor
+ochre: swing
+gray: length
+orange: hold
+
+with [shift]:
+blue: erase
+ochre: offset the notes
+gray: move a section
+orange: play direction
+## sketch | knobs
+draw your music.
+
+blue and ochre: draw left, right, up and down
+gray and orange: move without drawing
+
+with [shift]:
+blue: erase
+ochre: divide the time
+gray: grid
+orange: hold
+## tombola | knobs
+notes fall into a turning drum and sound when they hit a wall. the keyboard throws them in.
+
+blue: turning speed
+ochre: gravity
+gray: how far the walls open
+orange: bounce
+
+[shift] + blue turns it by hand.
+# TEMPO AND SYNC | bpm
+## tempo | bpm
+press the metronome key to see the tempo. press it in time to tap a new one.
+
+blue: song bpm
+[shift] + blue: fine steps
+gray: tape speed
+orange: metronome level
+
+press orange to change its sound. the arrow keys push the tempo a little, to line up with another player.
+## sync modes | knobs
+ochre goes through them:
+
+free: own clock, nothing in or out.
+
+beat match: the OP–1 field leads, and its clock is sent out.
+
+midi sync: it follows the clock that comes in. if the tape is linked, its speed follows too.
+
+po sync: for pocket operators. the left side of the output carries the sync pulse, the right side the sound.
+
+1/16 sync: in po sync, turn ochre with [shift] for a pulse every 16th, made for modular gear.
+# INPUT | in
+## use an input | in
+[input] switches the selected source on or off. in a sampler it arms the recording.
+
+[shift] + [input] opens the input screen.
+## sources | shift in
+blue goes through them:
+
+OP–1 mic, or the line input when a cable is in.
+
+fm radio.
+
+usb, the sound from a computer.
+
+out-in, everything you hear.
+## settings | knobs
+ochre: mono or stereo for the line input, frequency for the radio
+gray: trigger level, where a recording starts
+orange: gain
+
+on the radio, press ochre to search for the next station.
+# OUTPUT | out
+## mixdown | out
+[output] opens the output screen. choose mixdown with blue to save your song as a stereo file of up to 6 minutes.
+
+[T4] start recording, then [play].
+[T2] stop.
+[T1] listen.
+[T3] go to the other side for a new take.
+
+you find the file over usb.
+## fm transmitter | out
+choose the antenna with blue. any radio nearby can now play your mix.
+
+blue or [T1]: go live, and stop
+ochre or [T2]: frequency
+
+the unit looks for a free frequency when it starts. check what is allowed where you live.
+## with an ob-4 | out
+an OP–1 field sees an ob-4 close by and shows it on this screen. press [T3] or turn gray to link the two frequencies.
+# COM AND MIDI | com
+## com | shift com
+com is the second function of the output key. [shift] + [com] opens its screen.
+
+blue: be visible for bluetooth midi
+orange: charging over usb on or off, which can lower noise
+
+[T1] settings.
+[T2] control.
+[T3] list of midi devices.
+[T4] mtp.
+## control | T2
+the OP–1 field becomes a midi keyboard for another machine. here you set the midi channel, 1 to 16, how the knobs send, relative or absolute, and the octave.
+## list | T3
+shows the midi devices connected by usb or bluetooth, and lets you control them.
+
+the OP–1 field can be the usb host, so a keyboard can plug straight in.
+# SETTINGS | T1
+## move around | shift com
+[shift] + [com], then [T1].
+
+blue: page
+ochre: line
+orange: value
+
+[T1] goes back.
+## keyboard | T1
+velocity of the keys, and detune of the whole instrument in notes and cents.
+## system | T1
+brightness, country, input, power off, count in and usb mode.
+
+usb mode 2 ch sends the stereo mix. 8 ch sends the four tracks, each in stereo. 10 ch sends the mix and the tracks.
+## midi | T1
+channel: what the notes are sent on.
+
+clock, notes, other: for each kind, let it in, out, both or neither.
+
+spp origin: where the song position counts from.
+## clock and battery | T1
+set the date and the time here. they name your snapshots.
+
+battery shows the charge and the current that comes in.
+## monitor | T1
+shows every midi message that arrives. useful when a cable or a channel does not do what you expect.
+# COMPUTER | com
+## files over mtp | com T4
+connect usb-c, hold [shift], press [com], then [T4]. your computer now sees the sounds, tapes and mixdowns.
+## disk mode | com T4
+on the com screen, keep [shift] down and press [T4]. a disk with your sounds appears.
+
+always eject it on the computer before you unplug or leave, or files may be lost.
+
+sounds are plain audio files, sorted in folders for synth and drum.
+## audio over usb | com
+the OP–1 field is a usb sound card. no driver is needed on most systems. choose 2, 8 or 10 channels under usb mode in the system settings.
+## good company | com
+a phone or tablet over usb or bluetooth, a midi keyboard, an audio interface, pocket operators, a mixer: anything with line audio or class compliant usb midi can join.
+# SERVICE | com
+## update | com
+back up your work first.
+
+an official update replaces the whole system, open-field and its packs included. read the open-field notes before you update.
+## te boot | com
+with the power off and no usb cable, hold [com] and switch on. the service menu appears.
+
+read each line on the screen before you press its key, and leave the menu by switching off if you are not sure.
+## factory reset | com
+the service menu can bring the unit back to its first day. it erases every tape, sound and setting, for good.
+
+copy what you want to keep to a computer first.
+## numbers | in
+input: 13 kohm, up to 8 dbu, gain from 0 to 31 db.
+output: up to 8 dbu.
+usb audio class 2.
+fm radio from 87.5 to 108 mhz.
+bluetooth low energy, 2.4 ghz.
+# MIDI REFERENCE | com
+## messages | com
+notes: channels 1 to 16, velocity 1 to 127.
+
+program change 0 to 7: synth sounds 1 to 8.
+8 to 15: drum sounds 1 to 8.
+
+pitch bend, clock, start, continue, stop and song position are understood.
+## tracks | mixer
+on channels 1 to 4, for tracks 1 to 4:
+
+cc 7 volume
+cc 9 mute, from 64 up
+cc 10 pan
+## sound | synth
+cc 46-49 engine 1 to 4
+cc 50-53 envelope 1 to 4
+cc 54-57 effect 1 to 4
+cc 58-61 lfo 1 to 4
+cc 62 random sound
+cc 63 reset sound
+cc 64 sustain pedal
+cc 79 octave: below 64 down, from 64 up
+## mix | mixer
+cc 70-73 master effect 1 to 4
+cc 74-77 master out 1 to 4
+cc 90 eq low
+cc 91 eq mid
+cc 92 eq high
+## tape and tempo | tape
+cc 78 recording level
+cc 80 tempo
+cc 81 metronome level
+cc 82 previous bar
+cc 83 next bar
+cc 84 to the start
+cc 85 to the end
+cc 86 loop in
+cc 87 loop out
+cc 88 loop on or off
+cc 104 stop
+cc 105 play
+## other | com
+cc 93 mode: below 64 synth, from 64 drum
+cc 102 choose a slot, channels 1 to 8
+cc 123 all notes off
+
+switches act on values from 64 up.

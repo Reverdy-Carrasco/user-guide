@@ -1,7 +1,7 @@
 {
  "about": "Chapters for the unit's own user guide (shift + help). Painted on the unit with the letters and keys of its own guide pages; carries no picture and no text of Teenage Engineering.",
  "name": "user guide",
- "version": 3,
+ "version": 4,
  "interface": 1,
  "build": "user_guide",
  "sources": [

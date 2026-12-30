@@ -234,9 +234,9 @@ orange: modulation
 a string model.
 
 blue: tension
-ochre: impulse
+ochre: decay
 gray: detune
-orange: impulse type
+orange: impulse
 ## vocoder | knobs
 your voice shapes a synth. it listens to the selected input.
 
@@ -307,9 +307,9 @@ the mixer has a master effect with the same list.
 a delay with a frequency shifter in its feedback.
 
 blue: frequency
-ochre: feedback
-gray: speed
-orange: depth
+ochre: delay
+gray: feedback
+orange: sideband
 ## delay | knobs
 blue: range, the time
 ochre: speed
@@ -621,9 +621,9 @@ orange: join both or play fill-ins
 ## hold | knobs
 holds a chord on one part of the keyboard while you play on the other.
 
-blue: where the keyboard is split
+blue: split point
 ochre: mono or poly
-gray: which side is held
+gray: adds octaves below or above
 orange: hold on or off
 ## pattern | knobs
 a grid of notes and steps.

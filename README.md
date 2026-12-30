@@ -39,12 +39,13 @@ If the unit does not start, hold `help` at boot to disable all packs, then delet
 
 ## State
 
-**Version 3, 30 December 2026. Validated on a real OP-1 Field**, after tests in the [op1emu](https://github.com/atticusmas/op1emu) emulator.
+**Version 4, 30 December 2026. Validated on a real OP-1 Field**, after tests in the [op1emu](https://github.com/atticusmas/op1emu) emulator.
 
+- Version 4: corrected knobs for the cwo effect, the string engine and the hold sequencer.
 - Version 3: the chapter titles have the look of the unit's own title, USER GUIDE.
 - Version 2: the unit no longer stops when the guide is opened again after leaving it with `T4`.
 
-Less certain in the text: the knobs of the cwo effect, the gray knob of the hold sequencer, the ochre and gray knobs of the string engine. Corrections are welcome: the whole text is in [`guide.txt`](examples/user-guide/guide.txt).
+Corrections are welcome: the whole text is in [`guide.txt`](examples/user-guide/guide.txt).
 
 ## How it works
 

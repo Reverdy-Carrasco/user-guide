@@ -21,7 +21,7 @@ op1f_card_user_guide_level:
 .global op1f_card_user_guide
 .type op1f_card_user_guide, STT_OBJECT
 op1f_card_user_guide:
-    .long 0x44524143, 64, 6, 3
+    .long 0x44524143, 64, 6, 4
     .ascii "user guide"
     .fill 6, 1, 0
     .long user_guide_frame

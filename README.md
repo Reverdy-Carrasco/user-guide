@@ -75,3 +75,7 @@ No firmware binary is in this repository.
 ## Fonts
 
 The titles use Jura Light, and the few letters missing from the unit's pages use Roboto Light. Both are under the [SIL Open Font License 1.1](https://openfontlicense.org): Copyright 2019 The Jura Project Authors, Copyright 2011 The Roboto Project Authors.
+
+## License
+
+MIT, see [LICENSE](LICENSE). By Reverdy-Carrasco, on top of [open-field](https://github.com/LaP0573/open-field). The fonts keep their own license, the SIL Open Font License 1.1.

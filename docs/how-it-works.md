@@ -20,6 +20,7 @@ Six places of OS 1.7.3 are changed, each checked by a checksum before the change
 Nothing is stored as an image. A background job paints each page when its chapter comes near:
 
 - letters are copied from the unit's own guide pages, at the places listed in `glyphs.json`;
+- titles are drawn with the strokes of the unit's own font, `content/display/op_font_34.svg`, at the size and in the color of USER GUIDE;
 - keys come from the same pages, with another label where needed;
 - knobs are drawn.
 

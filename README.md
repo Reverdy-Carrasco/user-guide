@@ -39,13 +39,16 @@ If the unit does not start, hold `help` at boot to disable all packs, then delet
 
 ## State
 
-**Version 2, 27 December 2026. Validated on a real OP-1 Field**, after tests in the [op1emu](https://github.com/atticusmas/op1emu) emulator. Version 1 stopped the unit when the guide was opened again after leaving it with `T4`; version 2 fixes that.
+**Version 3, 30 December 2026. Validated on a real OP-1 Field**, after tests in the [op1emu](https://github.com/atticusmas/op1emu) emulator.
+
+- Version 3: the chapter titles have the look of the unit's own title, USER GUIDE.
+- Version 2: the unit no longer stops when the guide is opened again after leaving it with `T4`.
 
 Less certain in the text: the knobs of the cwo effect, the gray knob of the hold sequencer, the ochre and gray knobs of the string engine. Corrections are welcome: the whole text is in [`guide.txt`](examples/user-guide/guide.txt).
 
 ## How it works
 
-See [`docs/how-it-works.md`](docs/how-it-works.md). The letters and the pictures of keys are taken on the unit, from its own guide pages: the pack holds no picture and no text of Teenage Engineering.
+See [`docs/how-it-works.md`](docs/how-it-works.md). The letters and the pictures of keys are taken on the unit, from its own guide pages, and the titles are drawn there with its own font: the pack holds no picture and no text of Teenage Engineering.
 
 ## Build
 
@@ -62,20 +65,20 @@ python3 -I tools/pack_build.py build3 \
     --out out/user-guide.pack
 ```
 
-After a change in `guide.txt`, run this first. It needs Pillow, NumPy and the two fonts named below, as TTF files:
+After a change in `guide.txt`, run this first. It needs Pillow, NumPy, the font named below as a TTF file, and the folder `content` of your own unit's disk (read for the widths and the kerning of its font):
 
 ```bash
-python3 examples/user-guide/gen.py examples/user-guide/glyphs.json roboto-light.ttf jura-light.ttf
+python3 examples/user-guide/gen.py examples/user-guide/glyphs.json roboto-light.ttf path/to/content
 ```
 
 Built with open-field commit `c871d99` and open-xy commit `f10f6bd`.
 
 No firmware binary is in this repository.
 
-## Fonts
+## Font
 
-The titles use Jura Light, and the few letters missing from the unit's pages use Roboto Light. Both are under the [SIL Open Font License 1.1](https://openfontlicense.org): Copyright 2019 The Jura Project Authors, Copyright 2011 The Roboto Project Authors.
+The few letters missing from the unit's pages use Roboto Light, under the [SIL Open Font License 1.1](https://openfontlicense.org): Copyright 2011 The Roboto Project Authors.
 
 ## License
 
-MIT, see [LICENSE](LICENSE). By Reverdy-Carrasco, on top of [open-field](https://github.com/LaP0573/open-field). The fonts keep their own license, the SIL Open Font License 1.1.
+MIT, see [LICENSE](LICENSE). By Reverdy-Carrasco, on top of [open-field](https://github.com/LaP0573/open-field). Roboto keeps its own license, the SIL Open Font License 1.1.

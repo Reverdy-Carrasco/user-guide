@@ -12,7 +12,6 @@
 #include "build_r4b_card.h"
 typedef unsigned int u32; typedef unsigned short u16; typedef unsigned char u8;
 struct Glyph { u8 code, tile; u32 at; u8 w, adv; };
-struct TitleGlyph { u8 code; u16 at; u8 w; };
 struct Tile { u8 kind; u32 arg; u16 w, h; u32 at; };
 struct Chapter { u16 first, count; };
 struct Pic { u8 a; u16 ta; u8 b; u16 tb; };
@@ -45,7 +44,7 @@ extern "C" void op1f_ug_free(u8* image) asm("op1f_ug_free");
 #define CURRENT (*(volatile int*)0x84c96d58u)      // the chapter shown
 #define COMING (*(volatile int*)0x848d2f38u)       // the one it is turning to, or -1
 static u8* volatile room;                           // three slots of SLOT_BYTES, then the scratch
-static u16* scratch;                                // one page of the unit's guide while its letters are taken
+static u16* scratch;                                // one page of the unit's guide while its letters are taken, then the unit's font
 enum { SCRATCH = 111000, ROOM_BYTES = 3 * SLOT_BYTES + 2 * SCRATCH };
 extern "C" const Op1fCard op1f_card_user_guide asm("op1f_card_user_guide");
 static volatile u8 left;                            // the guide was left at its end
@@ -218,22 +217,126 @@ static void picture(u16* to, int w, int h, int x, int y, const Pic& p) {
     key(to, w, h, x, y, p.a, TEXT + p.ta);
     if (p.b != 255) key(to, w, h, x + 93, y, p.b, TEXT + p.tb);
 }
-static void title(u16* to, int w, int h, u32 arg) {
-    const u8* t = TEXT + (arg & 0xffffff); int wide = 0;
-    for (int pass = 0; pass < 2; ++pass) {
-        int x = (w - wide) >> 1;
-        for (const u8* s = t; *s; ++s) {
-            if (*s == ' ') { x += 9; if (!pass) wide += 9; continue; }
-            for (int i = 0; i < TITLE_GLYPHS; ++i) if (TITLE[i].code == *s) {
-                int gw = TITLE[i].w;
-                if (pass) for (int r = 0; r < 24; ++r) for (int c = 0; c < gw; ++c) {
-                    int a = nibble(TITLE[i].at, r * gw + c);
-                    if (a) to[(42 + r) * w + x + c] = mix(to[(42 + r) * w + x + c], 0xffff, a);
-                }
-                x += gw + 1; if (!pass) wide += gw + 1; break;
+// The titles, in the unit's own font as its first page has them: the strokes of content/display/op_font_34.svg at 0.75, 1.6
+// pixels wide, eight samples a pixel each way. The font's text stays in the scratch, the samples of a letter behind it.
+struct Stroke { short x0, y0, x1, y1; u8 square; };  // 64 a pixel; square: its ends reach half a stroke further
+enum { FONT_BYTES = 60000, STROKES = 96, CELL_W = 24, CELL_H = 20, HALF = 51 };
+static Stroke strokes[STROKES];
+static int stroke_count;
+static const u8 FULL[65] = {0,6,10,12,14,16,17,19,20,22,23,24,25,27,28,29,30,31,32,33,34,35,36,36,37,38,39,40,41,41,42,43,44,44,45,46,47,47,48,49,49,50,51,51,52,53,53,54,55,55,56,56,57,58,58,59,59,60,61,61,62,62,63,63,64};
+static void font() {
+    char* to = (char*)scratch; int n = 0;
+    int f = STOCK_OPEN("content/display/op_font_34.svg", (const char*)0x848d3084u);
+    if (f >= 0) {
+        for (;;) { int got = STOCK_READ(to + n, 1, 4096, f); if (got > 0) n += got; if (got < 4096 || n > FONT_BYTES - 8192) break; }
+        STOCK_CLOSE(f);
+    }
+    to[n] = 0;
+}
+static const char* past(const char* s, const char* end, const char* what) {   // behind the next `what`, or 0
+    for (; s < end && *s; ++s) { int i = 0; while (what[i] && s[i] == what[i]) ++i; if (!what[i]) return s + i; }
+    return 0;
+}
+static inline int digit(char c) { return c >= '0' && c <= '9'; }
+static int has_value(const char*& s) {              // to the next number of an attribute
+    while (*s == ' ' || *s == ',' || *s == '\t' || *s == '\n' || *s == '\r') ++s;
+    return digit(*s) || *s == '-' || *s == '.';
+}
+static int value(const char*& s) {                  // 1024 a unit; three decimals
+    if (!has_value(s)) return 0;
+    int minus = 0, n = 0, part = 0, k = 0;
+    if (*s == '-') { minus = 1; ++s; }
+    while (digit(*s)) n = n * 10 + *s++ - '0';
+    if (*s == '.') { ++s; for (; digit(*s); ++s) if (k < 3) { part = part * 10 + *s - '0'; ++k; } }
+    while (k++ < 3) part *= 10;
+    n = (n << 10) + ((part * 67109) >> 16);         // part * 1024 / 1000
+    return minus ? -n : n;
+}
+static void stroke(int x0, int y0, int x1, int y1, int square) {
+    if (stroke_count >= STROKES) return;
+    Stroke& t = strokes[stroke_count++];            // 1024 a unit to 64 a pixel at 0.75: times 3/64
+    t.x0 = (short)((x0 * 3) >> 6); t.y0 = (short)((y0 * 3) >> 6); t.x1 = (short)((x1 * 3) >> 6); t.y1 = (short)((y1 * 3) >> 6); t.square = (u8)square;
+}
+static void path(const char* s) {
+    int x = 0, y = 0, fx = 0, fy = 0; char o = 0;
+    for (;;) {
+        if (!has_value(s)) { o = *s; if (o == '"' || !o) return; ++s; }
+        int near = o >= 'a', ox = near ? x : 0, oy = near ? y : 0, nx = x, ny = y; char u = near ? (char)(o - 32) : o;
+        if (u == 'Z') { if (x != fx || y != fy) stroke(x, y, fx, fy, 1); x = fx; y = fy; o = 'M'; continue; }
+        if (!has_value(s)) return;
+        if (u == 'C') {
+            int px[4], py[4]; px[0] = x; py[0] = y;
+            for (int i = 1; i < 4; ++i) { px[i] = value(s) + ox; py[i] = value(s) + oy; }
+            for (int k = 1; k <= 8; ++k) {
+                int m = 8 - k, a = m * m * m, b = 3 * k * m * m, c = 3 * k * k * m, d = k * k * k;
+                nx = (a * px[0] + b * px[1] + c * px[2] + d * px[3]) >> 9; ny = (a * py[0] + b * py[1] + c * py[2] + d * py[3]) >> 9;
+                stroke(x, y, nx, ny, 0); x = nx; y = ny;
             }
+            continue;
+        }
+        if (u == 'M' || u == 'L') { nx = value(s) + ox; ny = value(s) + oy; }
+        else if (u == 'H') nx = value(s) + ox;
+        else if (u == 'V') ny = value(s) + oy;
+        else return;
+        if (u == 'M') { fx = nx; fy = ny; o = near ? 'l' : 'L'; } else stroke(x, y, nx, ny, 1);
+        x = nx; y = ny;
+    }
+}
+static void strokes_of(char c) {                    // small letters and digits, from the node of that name to the next node
+    char name[] = " id=\"_x30_\"\0"; stroke_count = 0;
+    if (digit(c)) name[8] = c; else { name[5] = c; name[6] = '"'; name[7] = 0; }
+    const char* at = (const char*)scratch; const char* end = at + FONT_BYTES;
+    at = past(at, end, name); if (!at) return;
+    const char* next = past(at, end, " id=\""); if (next) end = next;
+    for (const char* s = at; (s = past(s, end, "points=\"")) != 0;) {
+        int x = value(s), y = value(s);
+        while (has_value(s)) { int nx = value(s), ny = value(s); stroke(x, y, nx, ny, 1); x = nx; y = ny; }
+    }
+    for (const char* s = at; (s = past(s, end, " d=\"")) != 0;) path(s);
+    for (const char* s = at; (s = past(s, end, " x1=\"")) != 0;) {
+        int v[4]; v[0] = value(s);
+        static const char* const NAME[3] = {" y1=\"", " x2=\"", " y2=\""};
+        for (int i = 0; i < 3; ++i) { s = past(s, end, NAME[i]); if (!s) return; v[i + 1] = value(s); }
+        stroke(v[0], v[1], v[2], v[3], 1);
+    }
+}
+static int root(int v) { int r = 0; for (int b = 1 << 12; b; b >>= 1) if ((r + b) * (r + b) <= v) r += b; return r; }
+static inline int least(int a, int b) { return a < b ? a : b; }
+static inline int most(int a, int b) { return a > b ? a : b; }
+static void title_letter(u16* to, int w, int h, char c, int x, int top) {   // x of its left strokes' middle, in quarters of a pixel
+    strokes_of(c); if (!stroke_count) return;
+    int left = 32767, high = 32767;
+    for (int i = 0; i < stroke_count; ++i) { const Stroke& t = strokes[i]; left = least(left, least(t.x0, t.x1)); high = least(high, least(t.y0, t.y1)); }
+    int column = (x >> 2) - 2, dx = 128 + ((x & 3) << 4) - left, dy = 128 + 32 - high;
+    u8* cell = (u8*)scratch + FONT_BYTES;           // a byte a sample
+    for (int i = 0; i < CELL_W * CELL_H * 64; ++i) cell[i] = 0;
+    for (int i = 0; i < stroke_count; ++i) {
+        const Stroke& t = strokes[i];
+        int ax = t.x0 + dx, ay = t.y0 + dy, bx = t.x1 + dx, by = t.y1 + dy, vx = bx - ax, vy = by - ay;
+        int far = vx * vx + vy * vy, len = root(far), wide = HALF * len, before = t.square ? -wide : 0, behind = t.square ? far + wide : far;
+        if (!len) continue;
+        int x0 = most(0, (least(ax, bx) - 76) >> 3), x1 = least(CELL_W * 8 - 1, (most(ax, bx) + 76) >> 3);
+        int y0 = most(0, (least(ay, by) - 76) >> 3), y1 = least(CELL_H * 8 - 1, (most(ay, by) + 76) >> 3);
+        for (int r = y0; r <= y1; ++r) for (int q = x0; q <= x1; ++q) {
+            int px = (q << 3) + 4 - ax, py = (r << 3) + 4 - ay, along = px * vx + py * vy, off = px * vy - py * vx;
+            int in = off <= wide && off >= -wide && along >= before && along <= behind;
+            if (!in && !t.square) {                 // the pieces of a curve meet in discs
+                int ex = px - vx, ey = py - vy;
+                in = px * px + py * py <= HALF * HALF || ex * ex + ey * ey <= HALF * HALF;
+            }
+            if (in) cell[r * CELL_W * 8 + q] = 1;
         }
     }
+    for (int r = 0; r < CELL_H; ++r) for (int q = 0; q < CELL_W; ++q) {
+        int n = 0; const u8* s = cell + r * 8 * CELL_W * 8 + q * 8;
+        for (int j = 0; j < 8; ++j, s += CELL_W * 8) for (int i = 0; i < 8; ++i) n += s[i];
+        int px = column + q, py = top - 2 + r;
+        if (n && px >= 0 && px < w && py >= 0 && py < h) { u16* p = to + py * w + px; *p = mix(*p, rgb(205, 210, 197), FULL[n]); }
+    }
+}
+static void title(u16* to, int w, int h, u32 arg) {
+    const u8* t = TEXT + (arg & 0xffffff); int x = t[0] | t[1] << 8;
+    for (t += 2; *t; t += 2) { title_letter(to, w, h, (char)t[0], x, 45); x += t[1]; }
     const Pic& p = PIC[arg >> 24];
     int pw = p.a == 5 ? 221 : p.a == 6 ? 120 : p.b == 255 ? 87 : 180;
     picture(to, w, h, (w - pw) >> 1, p.a == 6 ? 84 : 91, p);
@@ -244,7 +347,7 @@ void op1f_ug_tile(u8* image) {
     if (!ours(c, k)) { STOCK_TILE(image); return; }
     u16* to = *(u16**)(image + 0x28);
     if (!to || !room) { *(u32*)(image + 0x24) = to ? 2 : 0; return; }
-    if (!ready) { scratch = (u16*)(room + 3 * SLOT_BYTES); take_letters(); ready = 1; STOCK_LOG(3, "op1f/user_guide.cpp", 1, "%d chapters added to the user guide", (int)CHAPTERS); }
+    if (!ready) { scratch = (u16*)(room + 3 * SLOT_BYTES); take_letters(); font(); ready = 1; STOCK_LOG(3, "op1f/user_guide.cpp", 1, "%d chapters added to the user guide", (int)CHAPTERS); }
     // A chapter left behind before its turn came: its slot may be another's by now. Given back unpainted, unless wanted again.
     u32 mask; asm volatile("cli %0;" : "=d"(mask));
     int at = COMING == -1 ? CURRENT : COMING, away = c - at;

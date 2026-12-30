@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Writes ug_data.h from guide.txt: the layout, the places of the letters in the unit's own guide pages, and the
-letters those pages lack (Roboto Light for the text, Jura Light for the titles, both SIL Open Font License).
-Holds no picture and no text of Teenage Engineering. Usage: gen.py GLYPHS.json ROBOTO.ttf JURA.ttf"""
+letters those pages lack (Roboto Light, SIL Open Font License). The titles are drawn on the unit with the strokes of its
+own font; here only their places are worked out. Holds no picture and no text of Teenage Engineering.
+Usage: gen.py GLYPHS.json ROBOTO.ttf CONTENT, where CONTENT is the unit's folder `content`"""
 import json,re,sys,os
 import numpy as np
 from PIL import Image,ImageDraw,ImageFont
@@ -10,7 +11,7 @@ MAP={'–':0x7f,'°':0x7e}; code=lambda c:MAP.get(c) or ord(c)
 ADV={' ':5,'y':7,'u':8,'n':8,'h':8}
 chars=[]; baked=[]                      # (code, tile, y, x, w, adv) or tile 255 with offset
 used=set(); src=open(H+'/guide.txt',encoding='utf8').read()
-R=ImageFont.truetype(sys.argv[2],15); J=ImageFont.truetype(sys.argv[3],25)
+R=ImageFont.truetype(sys.argv[2],15)
 def bake(font,c,h,base,peak,gain):
     w=int(round(font.getlength(c))); b=font.getbbox(c,anchor='ls'); w=max(w,b[2])
     im=Image.new('L',(w,h)); ImageDraw.Draw(im).text((0,base),c,fill=255,font=font,anchor='ls')
@@ -24,7 +25,32 @@ def adv(c): return ADV.get(c) or (GL[c][3] if c in GL else ex[c][0])
 body=set(''.join(s[0]+''.join(s[2])+''.join(s[1]) for c in chap for s in c[2]))|set('0123456789')|set(''.join(p for c in chap for p in c[1]))
 ex={c:bake(R,c,16,12,52,1.6) for c in body if c not in GL and c!=' '}
 dot=np.zeros((16,4),int); dot[10:12,1:3]=50; dot[4:6,1:3]=50; ex[':']=(4,dot)
-titles=set(''.join(c[0] for c in chap))-{' '}; tx={c:bake(J,c,24,20,52,1.7) for c in titles}
+# A title is laid out as `USER GUIDE` is on the unit's first page: 0.75 of the font, its middle at 240.9, a gap of 3.5 plus the
+# pair's kerning (5.5 without one), 11.4 for a space. In quarters of a pixel: the start (two bytes), then letter, step, ..., 0.
+FONT=open(sys.argv[3]+'/display/op_font_34.svg').read(); KERN=json.load(open(sys.argv[3]+'/kerntable.json'))['kerntable']
+def broad(c):
+    i=FONT.index(' id="%s"'%(c if c.isalpha() else '_x3%s_'%c)); t=FONT[i:FONT.find(' id="',i+5)]; N=r'-?\d*\.?\d+'; xs=[]
+    for m in re.findall(r'\spoints="([^"]*)"',t): xs+=[float(v) for v in re.findall(N,m)][::2]
+    for m in re.findall(r'\sx[12]="([^"]*)"',t): xs.append(float(m))
+    for m in re.findall(r'\sd="([^"]*)"',t):
+        x=y=0; k=re.findall('[A-Za-z]|'+N,m); i=0
+        while i<len(k):
+            if k[i].isalpha(): o=k[i]; i+=1
+            u=o.upper(); n={'M':2,'L':2,'H':1,'V':1,'C':6,'Z':0}[u]; v=[float(z) for z in k[i:i+n]]; i+=n; b=x if o.islower() else 0
+            if u in 'MLC': x=b+v[-2]
+            elif u=='H': x=b+v[0]
+            xs.append(x)
+    return (max(xs)-min(xs))*.75
+def layout(t):
+    t=t.lower(); at=0; pos=[]; last=None
+    for i,c in enumerate(t):
+        if c==' ': at+=11.4; last=None; continue
+        if last: at+=3.5+.75*KERN[last+c] if last+c in KERN else 5.5
+        pos.append((c,at)); at+=broad(c); last=c
+    x=150.9-at/2; assert x>4,t
+    q=[int(round((x+p)*4)) for _,p in pos]; o=[q[0]&255,q[0]>>8]
+    for i,(c,_) in enumerate(pos): o+=[ord(c),q[i+1]-q[i] if i+1<len(q) else 1]
+    assert max(o)<256; return o+[0]
 W=218
 def wrap(t):
     out=[];cur='';w=0
@@ -59,7 +85,7 @@ for ci,(title,p,secs) in enumerate(chap,1):
         index.append('%d,%d,%d,%d,%d,%d,%d'%(ci,sy0,sy1,x0,x0+w-1,iy,iy+h-1))
         tiles.append((kind,arg,w,h,nonlocal_[1])); nonlocal_[1]+=(w*h*2+31)&~31
     nonlocal_=[0,0]
-    text_at=len(text); text+= [ord(c) for c in title]+[0]
+    text_at=len(text); text+= layout(title)
     pc=pic(p); tiles_arg=(text_at,pc); add(0,text_at|(pc<<24),0,219,90,302,0,220)
     y=221
     for si,(head,pp,ls) in enumerate(secs):
@@ -83,7 +109,6 @@ def put(a):
 for c in sorted(body-{' '}):
     if c in GL: k,y,x,w=GL[c][:4]; G.append((code(c),k,y*512+x,w,adv(c)))
     else: w,a=ex[c]; G.append((code(c),255,put(a),w,w))
-TG=[(ord(c),put(tx[c][1]),tx[c][0]) for c in sorted(titles)]
 SPECIAL={'synth':0,'drum':1,'tape':2,'mixer':3}
 def one(k):
     if k in SPECIAL: return SPECIAL[k],0
@@ -95,10 +120,9 @@ for t in PIC:
     a=one(t[0]); b=one(t[1]) if len(t)>1 else (255,0); pics.append(a+b)
 def arr(t,n,v): return 'static const %s %s[] = {%s};\n'%(t,n,','.join(map(str,v)))
 o='// Written by gen.py from guide.txt. Do not edit.\n'
-o+='enum { CHAPTERS = %d, SLOT_BYTES = %d, GLYPHS = %d, TITLE_GLYPHS = %d, INDEX_BYTES = %d };\n'%(len(ch),most,len(G),len(TG),len(idx))
+o+='enum { CHAPTERS = %d, SLOT_BYTES = %d, GLYPHS = %d, INDEX_BYTES = %d };\n'%(len(ch),most,len(G),len(idx))
 o+=arr('u8','TEXT',text)+arr('u8','BITS',bits)
 o+='static const Glyph GLYPH[] = {%s};\n'%','.join('{%d,%d,%d,%d,%d}'%g for g in G)
-o+='static const TitleGlyph TITLE[] = {%s};\n'%','.join('{%d,%d,%d}'%g for g in TG)
 o+='static const Tile TILE[] = {%s};\n'%','.join('{%d,%du,%d,%d,%d}'%t for t in tiles)
 o+='static const Chapter CHAPTER[] = {%s};\n'%','.join('{%d,%d}'%c[:2] for c in ch)
 o+='static const Pic PIC[] = {%s};\n'%','.join('{%d,%d,%d,%d}'%p for p in pics)
